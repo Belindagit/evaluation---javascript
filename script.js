@@ -1,5 +1,6 @@
 const folderName = "smartphones";
 let products;
+let favorites = [];
 fetch(`data/${folderName}/products.json`).then(res => res.json()).then(data => {
   console.log(data);
   products = data.products;
@@ -15,7 +16,7 @@ fetch(`data/${folderName}/products.json`).then(res => res.json()).then(data => {
 
   <div class="product-image">
     <div class="favorite-button-wrapper hidden">
-      <button class="favorite-button" type="button" aria-label="Ajouter ${product.title} aux favoris">
+      <button class="favorite-button" type="button" data-id="${product.id}" aria-label="Ajouter ${product.title} aux favoris">
         <i class="fa-regular fa-heart" aria-hidden="true"></i>
         <i class="fa-solid fa-heart hidden" aria-hidden="true"></i>
       </button>
@@ -63,6 +64,17 @@ afficherProduits(products);
        
     const carte = bouton.closest(".product-card");
     carte.classList.toggle("is-favorite");
+
+    const productId = Number(bouton.dataset.id);
+console.log(favorites);
+if (favorites.includes(productId)) {
+  // retirer le produit des favoris
+  favorites = favorites.filter(id => id !== productId);
+} else {
+  // ajouter le produit aux favoris
+  favorites.push(productId);
+}
+document.getElementById("favorites-count").textContent = favorites.length;
     })
 
   });
@@ -111,7 +123,6 @@ document.getElementById("max-price").addEventListener("change", (event) => {
 })
 
 });
-
 
 
 
